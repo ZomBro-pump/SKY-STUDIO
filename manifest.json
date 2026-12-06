@@ -1,0 +1,15 @@
+{
+  "name": "SKY STUDIO",
+  "short_name": "SKY STUDIO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100d18",
+  "theme_color": "#100d18",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

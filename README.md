@@ -28,3 +28,10 @@ Workout logs and measurements are stored in this browser using localStorage. The
 - `data/exercises.js` — movement guides
 - `data/program.js` — eight-week program
 - `assets/` — app icon and supporting assets
+
+
+## Media behavior update
+- Reformer cards use the known beginner reformer tutorial video thumbnail and embedded chapter links.
+- Strength/mobility photos use the Free Exercise DB public-domain photo paths.
+- If an external photo fails, the card now shows an explicit unavailable-photo message rather than brand artwork.
+- Some strength photos illustrate a related movement variation; the exercise guide explains when equipment differs.

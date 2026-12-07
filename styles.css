@@ -120,3 +120,33 @@ button:hover{filter:brightness(1.08)}
 @media(max-width:560px){.exercise-image-wrap{height:170px!important}.detail-photos img{height:160px}}
 
 .image-unavailable:after{content:"Photo reference unavailable — open the linked movement guide";display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:#cbb8dc;font-size:12px}
+
+/* Reliable exercise-media fallback: never show the brand logo as an exercise photo. */
+.exercise-image-wrap.image-unavailable{
+  background:linear-gradient(145deg,#2a2037,#17121f)!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.exercise-image-wrap.image-unavailable::after{
+  content:"DEMONSTRATION PHOTO NOT AVAILABLE";
+  display:grid;
+  place-items:center;
+  min-height:174px;
+  padding:20px;
+  color:#d7c2eb;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-align:center;
+}
+.detail-photos figure.image-unavailable{
+  min-height:130px;
+  background:#21182c;
+  border:1px solid #49375d;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#d7c2eb;
+  padding:16px;
+  text-align:center;
+}

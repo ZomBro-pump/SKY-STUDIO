@@ -2,3 +2,71 @@
 .program-toolbar{display:flex;align-items:end;gap:20px;flex-wrap:wrap;margin:15px 0}.program-toolbar label{max-width:230px}.program-toolbar p{color:#c9a5ee}.program-session{min-width:0}.program-session h3{margin-bottom:4px}.program-session .session-day{color:#c59bed;font-size:9px;letter-spacing:1px}.program-session ol{padding-left:18px;color:#d2c7dc;font-size:11px}.program-session li{padding:4px 0}.program-session li span{display:block;color:#a99eb5}.program-session .warm{font-size:10px;color:#c2b4d0}
 
 .media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.media-actions a{display:inline-block;padding:10px 13px;border:1px solid #59446e;border-radius:10px;background:#2a2037;color:#dfc5f7;text-decoration:none;font-size:11px}.media-actions a:hover{border-color:#c49aef}
+
+/* Clear, touch-friendly exercise cards and visual demonstrations */
+.exercise-card{padding:0!important;overflow:hidden;transition:transform .16s,border-color .16s}.exercise-card:hover{transform:translateY(-2px);border-color:#b88cdd}.exercise-open{display:flex;flex-direction:column;width:100%;height:100%;padding:0;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer}.exercise-thumb{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#241b30}.exercise-card-copy{display:grid;gap:7px;padding:15px}.exercise-card-copy small{color:#c59bed;letter-spacing:1px}.exercise-card-copy strong{font:600 18px 'Playfair Display';color:#fff}.exercise-card-copy span{font-size:11px;color:#b0a5bb}.exercise-card-copy .exercise-cta{color:#d6b3f5;font-weight:bold;margin-top:4px}.exercise-detail-image{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:8px 0 16px}.program-exercise-link{background:transparent;border:0;padding:0;color:#e0c2ff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-weight:700}.program-exercise-link:hover{color:#fff}button,a,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d4aaff;outline-offset:3px}
+
+/* SKY STUDIO — bottom navigation and mixed charcoal/lavender studio theme */
+:root{--bg:#100d18;--panel:#1b1626;--line:#3d3150;--text:#f7f1fb;--muted:#b8abc7;--purple:#a979dc;--lavender:#d8b9f5;--accent:#c99beb}
+body{background:radial-gradient(ellipse at 78% 0%,#241632 0,transparent 34%),var(--bg);padding-bottom:94px}
+.shell{display:block;min-height:100vh}
+.sidebar{position:fixed;z-index:30;left:0;right:0;bottom:0;top:auto;height:auto;width:100%;padding:0 10px max(8px,env(safe-area-inset-bottom));background:rgba(17,13,25,.97);backdrop-filter:blur(18px);border:0;border-top:1px solid #49375d;box-shadow:0 -12px 35px #08050d88}
+.brand,.side-note{display:none}
+#nav{display:flex;align-items:stretch;justify-content:flex-start;gap:4px;max-width:1120px;margin:0 auto;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:7px 0 2px}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:0 0 auto;min-width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:#a99bb9;border:1px solid transparent;border-radius:13px;padding:6px 9px;font-size:10px;line-height:1.15;font-weight:600;white-space:nowrap}
+#nav button .nav-icon{font-size:19px;line-height:1.1;color:#c4a2e6}
+#nav button.active{background:linear-gradient(145deg,#342448,#241a32);border-color:#644a80;color:#fff}
+#nav button.active .nav-icon{color:#e2c7ff}
+main{max-width:1240px;padding:28px clamp(16px,4vw,54px) 36px}
+header{padding:5px 0 14px;border-bottom:1px solid #34283f}
+.hero{background:linear-gradient(115deg,#30213f 0%,#1c1728 56%,#31203e 100%);box-shadow:0 18px 50px #09061055}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-actions .hero-secondary{background:transparent;border:1px solid #8e6caf;color:#f0defe}
+.quick-studio{margin:30px 0 32px}
+.quick-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.quick-heading small{color:#cba5ed;letter-spacing:2px;font-size:9px;font-weight:700}
+.quick-heading h2{margin:3px 0 0}
+.text-action{background:none;border:0;color:#d9b8f4;font-weight:700;font-size:11px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-tile{min-height:118px;text-align:left;border:1px solid #514064;border-radius:18px;padding:16px;background:linear-gradient(145deg,#292038,#1b1727);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer}
+.quick-tile:hover{transform:translateY(-3px);border-color:#c49ae8}
+.quick-tile .quick-symbol{font-size:22px;color:#e1c4ff}
+.quick-tile b{font:600 17px 'Playfair Display'}
+.quick-tile small{font-size:10px;color:#b9acc8}
+.tile-pilates{background:linear-gradient(145deg,#39264a,#211a2e)}
+.tile-glutes{background:linear-gradient(145deg,#3a2940,#211a2e)}
+.tile-upper{background:linear-gradient(145deg,#282d43,#1c1a2c)}
+.tile-core{background:linear-gradient(145deg,#30304a,#1c1a2c)}
+.week div,.cards article,.stats article,form,section article{background:linear-gradient(145deg,#211a2d,#191522);border-color:#3e3150}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exercise-card{padding:0!important;overflow:hidden}
+.exercise-open{display:flex;flex-direction:column;width:100%;height:100%;padding:0;background:transparent;color:inherit;border:0;text-align:left;cursor:pointer}
+.exercise-image-wrap{position:relative;width:100%;background:linear-gradient(145deg,#322342,#211a2d);overflow:hidden}
+.exercise-thumb{display:block;width:100%;aspect-ratio:1.62/1;object-fit:contain;padding:7px;background:transparent}
+.image-label{position:absolute;left:10px;top:10px;padding:4px 7px;border:1px solid #8464a0;border-radius:20px;background:#170f21dd;color:#e6d0fa;font-size:8px;letter-spacing:1px}
+.exercise-card-copy{display:grid;gap:7px;padding:15px}
+.exercise-card-copy .exercise-cta{display:flex;justify-content:space-between;align-items:center;color:#e2c6ff;font-size:10px;font-weight:700;letter-spacing:.6px;border-top:1px solid #443653;padding-top:10px;margin-top:3px}
+.exercise-card:hover{transform:translateY(-3px);border-color:#b68ad9;box-shadow:0 12px 26px #08050d66}
+.filters{position:sticky;top:0;z-index:5;background:#100d18ef;padding:10px 0;backdrop-filter:blur(10px)}
+.filters input,.filters select{min-height:44px}
+.session-moves{display:grid;gap:7px;margin-top:12px}
+.session-move{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:9px 11px;border:1px solid #49375d;border-radius:10px;background:#241b30;color:#e4cff7;font-size:11px}
+.session-move span{color:#c69ce9}
+.program-exercise-link{font-size:12px}
+.schedule-row{background:linear-gradient(145deg,#211a2d,#191522);border-color:#443551}
+dialog{background:linear-gradient(145deg,#261d34,#171320);border-color:#79599a;box-shadow:0 25px 80px #0009}
+button{transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.08)}
+@media(min-width:681px){#nav{justify-content:center}#nav button{min-width:76px;padding:8px 11px}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ body{padding-bottom:88px}main{padding:15px 13px 25px}header{margin-bottom:20px}header #menu{display:none}
+ #nav{justify-content:flex-start}#nav button{min-width:68px;padding:6px 7px;font-size:9px}#nav button .nav-icon{font-size:18px}
+ .hero{padding:23px;grid-template-columns:1fr}.art{min-height:115px;margin-top:12px}
+ .quick-heading{align-items:start;flex-direction:column}.quick-heading h2{font-size:23px}
+ .quick-grid{gap:9px}.quick-tile{min-height:105px;padding:12px}.quick-tile b{font-size:15px}
+ .cards{grid-template-columns:1fr}.exercise-thumb{aspect-ratio:1.9/1}
+ .stats{grid-template-columns:1fr}.measure{grid-template-columns:repeat(2,1fr)}
+ .filters{gap:7px}.filters select{width:100%}.schedule-row{grid-template-columns:68px 1fr}
+}

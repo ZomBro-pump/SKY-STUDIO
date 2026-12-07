@@ -11,11 +11,22 @@ $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));$$('[data-go]').fo
 $('#week').innerHTML=plan.map(p=>`<div><small>${p.day.slice(0,3).toUpperCase()}</small><b>${p.kind}</b><small>${p.title.split('—')[1]?.trim()||'Recharge'}</small></div>`).join('');
 $('#schedule').innerHTML=plan.map(p=>`<div class="schedule-row"><b>${p.day}</b><div><strong>${p.title}</strong><p>${p.items}</p></div><small>${p.duration}</small></div>`).join('');
 let dow=(new Date().getDay()+6)%7;$('#focus').textContent=plan[dow].title;$('#desc').textContent=plan[dow].kind==='Rest'?'A recovery day. Gentle mobility is optional.':'Today: '+plan[dow].items;
-function sessionCards(kind){return plan.filter(p=>p.kind===kind).map(p=>`<article><small>${p.day.toUpperCase()} · ${p.duration}</small><h3>${p.title}</h3><p>${p.items}</p></article>`).join('')}
+function sessionCards(kind){return plan.filter(p=>p.kind===kind).map(p=>{const names=p.items.split(' · ').filter(x=>x && !['Recovery','optional gentle mobility'].includes(x));return `<article class="studio-session"><small>${p.day.toUpperCase()} · ${p.duration}</small><h3>${p.title}</h3><div class="session-moves">${names.map(n=>`<button type="button" class="session-move" data-exercise="${safe(n)}">${safe(n)} <span>↗</span></button>`).join('')}</div></article>`}).join('')}
 $('#pilatesSessions').innerHTML=sessionCards('Pilates');$('#strengthSessions').innerHTML=sessionCards('Strength');
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderLibrary(){let q=$('#search').value.toLowerCase(),cat=$('#cat').value;let arr=SS_EXERCISES.filter(e=>(e.name+' '+e.focus+' '+e.equipment).toLowerCase().includes(q)&&(cat==='All'||e.category===cat));$('#exercises').innerHTML=arr.map(e=>`<article class="exercise" data-name="${safe(e.name)}"><small>${e.category.toUpperCase()} · BEGINNER</small><h3>${safe(e.name)}</h3><p>${safe(e.focus)}</p><p>${safe(e.sets)} · ${safe(e.equipment)}</p></article>`).join('');$$('.exercise').forEach(c=>c.onclick=()=>openExercise(c.dataset.name));$('#exerciseNames').innerHTML=SS_EXERCISES.map(e=>`<option value="${safe(e.name)}">`).join('')}
-function openExercise(name){let e=SS_EXERCISES.find(x=>x.name===name);$('#dialogBody').innerHTML=`<small>${e.category.toUpperCase()} · BEGINNER</small><h2>${safe(e.name)}</h2><p>${safe(e.focus)} · ${safe(e.sets)}</p><h3>Setup</h3><p>${safe(e.setup)}</p><h3>How to do it</h3><p>${safe(e.steps)}</p><h3>Form cues</h3><p>${safe(e.cues)}</p><h3>Common mistakes</h3><p>${safe(e.mistakes)}</p><h3>Modification</h3><p>${safe(e.modify)}</p><div class="media-actions"><a class="video" target="_blank" rel="noopener" href="${e.photoGuideUrl}">Open exercise photo & form guide ↗</a><a class="video" target="_blank" rel="noopener" href="${e.videoUrl}">Find video demonstration ↗</a></div><p>${e.mediaNote||"External demonstration links are references, not individualized coaching. Check technique and adapt to your equipment."}</p>`;$('#dialog').showModal()}
+function exerciseSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
+function renderLibrary(){
+ let q=$('#search').value.toLowerCase(),cat=$('#cat').value;
+ let arr=SS_EXERCISES.filter(e=>(e.name+' '+e.focus+' '+e.equipment).toLowerCase().includes(q)&&(cat==='All'||e.category===cat));
+ $('#exercises').innerHTML=arr.map(e=>`<article class="exercise-card"><button class="exercise-open" type="button" data-exercise="${safe(e.name)}" aria-label="View ${safe(e.name)} exercise guide"><div class="exercise-image-wrap"><img class="exercise-thumb" src="${safe(e.image)}" alt="Illustration for ${safe(e.name)}" loading="lazy" onerror="this.src='assets/icon.svg'"><span class="image-label">EXERCISE GUIDE</span></div><span class="exercise-card-copy"><small>${safe(e.category.toUpperCase())} · BEGINNER</small><strong>${safe(e.name)}</strong><span>${safe(e.focus)}</span><span class="exercise-cta">OPEN EXERCISE GUIDE <b>↗</b></span></span></button></article>`).join('')||'<p class="muted">No exercises match that search. Try another name or category.</p>';
+ $('#exerciseNames').innerHTML=SS_EXERCISES.map(e=>`<option value="${safe(e.name)}">`).join('');
+}
+function openExercise(name){
+ let e=SS_EXERCISES.find(x=>x.name===name);if(!e)return;
+ $('#dialogBody').innerHTML=`<img class="exercise-detail-image" src="${safe(e.image)}" alt="Illustration for ${safe(e.name)}"><small>${safe(e.category.toUpperCase())} · BEGINNER</small><h2>${safe(e.name)}</h2><p>${safe(e.focus)} · ${safe(e.sets)}</p><p><b>Equipment:</b> ${safe(e.equipment)}</p><h3>Setup</h3><p>${safe(e.setup)}</p><h3>How to do it</h3><p>${safe(e.steps)}</p><h3>Form cues</h3><p>${safe(e.cues)}</p><h3>Common mistakes</h3><p>${safe(e.mistakes)}</p><h3>Modification</h3><p>${safe(e.modify)}</p><div class="media-actions"><a class="video" target="_blank" rel="noopener" href="${safe(e.photoGuideUrl)}">Open photo & form reference ↗</a><a class="video" target="_blank" rel="noopener" href="${safe(e.videoUrl)}">Watch/find video demonstration ↗</a></div><p class="muted">The illustration is a visual learning aid, not a photo of your exact equipment. Video links open an exercise-specific search; review instructor credentials and confirm equipment setup before trying unfamiliar movements.</p>`;
+ $('#dialog').showModal();
+}
+$('#exercises').addEventListener('click',e=>{const b=e.target.closest('[data-exercise]');if(b)openExercise(b.dataset.exercise)});
 $('#close').onclick=()=>$('#dialog').close();$('#search').oninput=renderLibrary;$('#cat').onchange=renderLibrary;renderLibrary();
 $('#logForm').onsubmit=e=>{e.preventDefault();data.logs.unshift({id:Date.now(),date:$('#logDate').value,exercise:$('#logExercise').value,set:$('#logSet').value,reps:$('#logReps').value,weight:$('#logWeight').value,duration:$('#logDuration').value,resistance:$('#logResistance').value,notes:$('#logNotes').value});save();e.target.reset();$('#logDate').value=dateISO();$('#logSet').value=1;renderProgress()};
 $('#measureForm').onsubmit=e=>{e.preventDefault();data.measurements.unshift({date:$('#mDate').value,weight:$('#mWeight').value,waist:$('#mWaist').value,hips:$('#mHips').value,chest:$('#mChest').value,thigh:$('#mThigh').value});save();e.target.reset();$('#mDate').value=dateISO();renderProgress()};
@@ -33,14 +44,20 @@ function renderEightWeekProgram(){
  function show(){
   const w=window.SS_PROGRAM.weeks.find(x=>x.week===Number(sel.value))||window.SS_PROGRAM.weeks[0];
   document.querySelector('#programPhase').textContent='Phase: '+w.phase;
-  document.querySelector('#programSessions').innerHTML=w.sessions.map(s=>`<article class="program-session"><span class="session-day">${s.day.toUpperCase()} · ${s.duration}</span><h3>${s.title}</h3><p class="warm"><b>Warm-up:</b> ${s.warmup}</p><ol>${s.moves.map(m=>`<li><b>${m.name}</b> — ${m.dose}<span>${m.cues}</span></li>`).join('')}</ol><p class="warm"><b>Cool-down:</b> ${s.cooldown}</p></article>`).join('');
+  document.querySelector('#programSessions').innerHTML=w.sessions.map(s=>`<article class="program-session"><span class="session-day">${s.day.toUpperCase()} · ${s.duration}</span><h3>${s.title}</h3><p class="warm"><b>Warm-up:</b> ${s.warmup}</p><ol>${s.moves.map(m=>`<li><button type="button" class="program-exercise-link" data-exercise="${safe(m.name)}">${safe(m.name)} ↗</button> — ${safe(m.dose)}<span>${safe(m.cues)}</span></li>`).join('')}</ol><p class="warm"><b>Cool-down:</b> ${s.cooldown}</p></article>`).join('');
   document.querySelector('#programProgression').innerHTML='<b>Progression for this week:</b> '+w.progression;
  }
  sel.addEventListener('change',show);show();
 }
 renderEightWeekProgram();
+document.querySelector('#programSessions').addEventListener('click',e=>{const b=e.target.closest('[data-exercise]');if(b){const match=SS_EXERCISES.find(x=>x.name.toLowerCase()===b.dataset.exercise.toLowerCase());if(match)openExercise(match.name);else {go('library');$('#search').value=b.dataset.exercise;renderLibrary();}}});
 
 // Progressive Web App: cache the complete app shell, including the eight-week program data.
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }
+
+// Dashboard shortcuts and clickable exercise links in the Pilates and Strength studios.
+$$('[data-quick-category]').forEach(b=>b.addEventListener('click',()=>{go('library');$('#cat').value=b.dataset.quickCategory;$('#search').value='';renderLibrary();}));
+$$('[data-quick-search]').forEach(b=>b.addEventListener('click',()=>{go('library');$('#cat').value='All';$('#search').value=b.dataset.quickSearch;renderLibrary();}));
+['pilatesSessions','strengthSessions'].forEach(id=>{const host=document.getElementById(id);host.addEventListener('click',e=>{const b=e.target.closest('[data-exercise]');if(!b)return;const match=SS_EXERCISES.find(x=>x.name.toLowerCase()===b.dataset.exercise.toLowerCase());if(match)openExercise(match.name);else{go('library');$('#search').value=b.dataset.exercise;renderLibrary();}})});

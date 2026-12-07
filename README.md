@@ -1,47 +1,36 @@
-# SKY STUDIO v2
+# SKY STUDIO
 
-Responsive purple/black fitness site with a weekly plan (3 Pilates, 2 strength, 2 rest days), Pilates and strength session outlines, 14 movement guides, beginner/intermediate/expert progression guidance, pregnancy/postpartum education, workout logging, optional body measurements, JSON backup/restore, and local browser storage.
+Responsive GitHub Pages personal training website.
 
-## Publish
-1. Create a new GitHub repository named `sky-studio`.
-2. Upload the contents of this folder to the repository root.
-3. In Settings → Pages, select deploy from a branch, `main`, and `/ (root)`.
+## Update your existing repository
 
-## Important limits
-- Exercise video links open YouTube search results; individual videos have not been reviewed, and there are no custom exercise photos or embedded demonstrations yet.
-- Reformer spring setup is not prescribed because the product listing details shared earlier conflicted. Confirm your exact reformer manual, spring labels, and attachment points before use.
-- Cable stack setting is logged as a label; actual handle resistance depends on pulley configuration.
-- Pregnancy/postpartum content is educational, not a workout prescription or medical clearance. Given your prior second-trimester loss, consult your OB/MFM team for individualized guidance before a pregnancy-specific program.
-- Data stays in this browser/device. No cloud sync. Export backups regularly.
-- Use an instructor to check reformer setup and technique when starting out.
+1. Extract this ZIP.
+2. Open https://github.com/zombro-pump/SKY-STUDIO.
+3. Choose **Add file → Upload files**.
+4. Upload the complete contents of this folder, keeping `assets/` and `data/` as folders.
+5. Commit the changes to `main`.
+6. GitHub Pages republishes automatically. After deployment, open the site and press Ctrl+Shift+R.
 
+The repository root must contain `index.html`, `app.js`, `styles.css`, `manifest.json`, `service-worker.js`, `.nojekyll`, plus `assets/` and `data/`.
 
-## Eight-week varied beginner program
-The site now includes five session plans per week for eight weeks: Monday Pilates lower body/glutes/core, Tuesday lower-body strength, Thursday Pilates upper body/posture/core, Friday upper-body strength, and Sunday full-body Pilates. Wednesday and Saturday are recovery days. Weeks rotate among four session templates, then repeat with technique-led optional progression. The plan uses conservative starter doses and does not force load increases.
+## Features
 
-### Equipment and safety notes
-- The product marketing image and written product description conflict on spring ratings. The program therefore does not assign exact reformer spring combinations. Confirm actual spring labels and permitted combinations in the manual or with a qualified instructor.
-- Reformer carriage exercises should only be performed with a stable, correctly set machine and confirmed resistance. Use mat/chair alternatives until an instructor has checked setup if uncertain.
-- Cable stack labels are recorded as selected settings, not assumed handle resistance.
-- This general program is for a healthy beginner. Pregnancy, postpartum recovery, injury, pain, or medical restrictions require individualized clinician guidance before use.
+- Bottom navigation for Home, My Program, Exercises, Pilates, Strength, Progress, Weekly Plan, Levels, Pregnancy guidance, and Settings.
+- Dashboard shortcuts to Pilates, glutes/legs, upper body, and core/mobility.
+- Searchable illustrated exercise cards with clickable full exercise guides.
+- Clickable exercise movements in Pilates, Strength, and the eight-week program.
+- Eight-week varied beginner plan: three Pilates days, two strength days, two recovery days.
+- Workout logging, measurements, browser-local storage, JSON export/import.
+- Responsive layout and offline app-shell caching.
 
+## Exercise media
 
-## Exercise media links
-Each exercise detail includes an external exercise-photo/form-guide link (ACE Fitness exercise library) and a targeted YouTube search link for video demonstrations. The ACE library describes its entries as including exercise descriptions and photos. The links open externally; this project does not copy or redistribute third-party photos/videos. Not every movement has a dedicated, individually vetted video URL. Reformer movements especially should be learned with the reformer manufacturer's instructions or a qualified Pilates instructor; generic search results are not a substitute for hands-on setup guidance.
+Included SVGs are custom instructional illustrations. Exercise guides also link to an external exercise-library reference and an exercise-specific YouTube search. The search results are not individually vetted or embedded videos.
 
-A general beginner strength video from verified UC Davis Health is also available:
-https://www.youtube.com/watch?v=Bj_LahW_y6o
+## Data and safety
 
-## Project files
-- `index.html` — app structure and sections
-- `styles.css` — responsive purple/black visual design
-- `app.js` — navigation, exercise library, workout logging, local storage, import/export
-- `data/exercises.js` — exercise instruction library and reference links
-- `data/program.js` — eight-week varied beginner program
-- `service-worker.js` — offline app-shell cache
-- `manifest.json` and `assets/icon.svg` — installable app metadata and icon
+Workout records remain in the browser on this device and do not sync to other devices. Export backups regularly.
 
-## Important limitations
-- Exercise demonstrations open external reference searches; the app does not embed or certify individual videos.
-- Records are browser-local only. There is no login, cloud database, or cross-device synchronization.
-- The site is not a substitute for a qualified Pilates instructor, personal trainer, or medical professional.
+Reformer spring ratings are not assumed because the supplied product listing details were inconsistent. Verify the physical machine manual or ask an instructor. Log the selected cable stack setting rather than assuming handle resistance without confirming the pulley ratio.
+
+Pregnancy and postpartum content is educational guidance, not a workout prescription or medical clearance. Obtain individualized clinician guidance before exercising during pregnancy or returning postpartum, particularly with a history of pregnancy complications.
